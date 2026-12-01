@@ -1,0 +1,45 @@
+[package]
+# The tests of the Lisp package edom-latex (edom-latex.rkt): no Rust of the package's own,
+# only the harness that drives it through edom's core and its real Racket runtime (edom
+# decision 0191). Not a package of edom's: nothing names this crate.
+name = "edom-latex-tests"
+description = "The tests of the Lisp package edom-latex, against edom's core and Lisp runtime"
+version = "0.2.0"
+edition = "2021"
+license = "0BSD"
+publish = false
+# One test binary for all of tests/ (edom decision 0153).
+autotests = false
+autobins = false
+autoexamples = false
+autobenches = false
+
+[lib]
+# What the tests share: an edom with the package loaded through use-package.
+path = "tests/support.rs"
+test = false
+doctest = false
+
+[dependencies]
+# Each from edom's repository, its main branch (Cargo.lock pins the commit).
+edom-api = { git = "https://github.com/edom-editor/edom", branch = "main" }
+edom-core = { git = "https://github.com/edom-editor/edom", branch = "main" }
+edom-dist = { git = "https://github.com/edom-editor/edom", branch = "main" }
+edom-integration = { git = "https://github.com/edom-editor/edom", branch = "main" }
+edom-lisp-host = { git = "https://github.com/edom-editor/edom", branch = "main" }
+edom-test-support = { git = "https://github.com/edom-editor/edom", branch = "main", features = ["editor"] }
+# The fake build's SyncTeX file is gzipped as the engine's is. Already the core's.
+miniz_oxide = "0.8"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[[test]]
+name = "all"
+path = "tests/all.rs"
+
+# A repository of its own (edom decision 0182), not a member of another workspace.
+[workspace]
